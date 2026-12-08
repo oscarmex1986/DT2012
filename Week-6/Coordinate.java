@@ -28,21 +28,30 @@ public class Coordinate{
 		// Your code here
 		// Determine if the coordinate is positive or negative
 		// Send a 1 or a -1 for positive or negative, respectively
-
-		return null;
+		int sign = 1;
+		if(deg < 0) sign = -1;
+		return sign;
 	}
 	private String sexagecimalDegrees(double deg){
 		// Follow the process for conversion from the Wikipedia page
 		// https://en.wikipedia.org/wiki/Geographic_coordinate_conversion
 		// and determine the values for the variables degrees, minutes, and seconds
-		
-		return null;
+		double absDegrees = Math.abs(deg);
+		int floorAbsDegrees = (int)absDegrees;
+		int degrees = sign(deg) * floorAbsDegrees;
+		int minutes = (int)(60 * (absDegrees - floorAbsDegrees));
+		double seconds = 3600 * (absDegrees - floorAbsDegrees) - 60 * minutes;
+		String r = degrees + "º " + minutes + "' " + seconds + "''";
+		return r;
 
 	}
 
 	public String toSexagecimal(){
-		
-		return null;
+		String ns = "N";
+		String ew = "E";
+		if(latitude < 0) ns = "S";
+		if(longitude < 0) ew = "W";
+		return sexagecimalDegrees(latitude) + " " + ns + ", " + sexagecimalDegrees(longitude) + " " + ew;
 	}
 	
 
@@ -50,7 +59,7 @@ public class Coordinate{
 		// Modify this method to calculate the haversine
 		// for the angle between latitudes or longitudes
 		
-		return Math.pow(Math.sin(val / 2), 2);
+		return Math.pow(Math.sin(angle / 2), 2);
 	}
 
 	public double distanceTo(Coordinate that){
@@ -60,14 +69,19 @@ public class Coordinate{
 		// But bear in mind that YOU MUST NOT CHANGE THE SIGNATURE FOR THIS METHOD
 		// And that you need to use the haversine() method above as well
 		// You are only allowed to use the Math library and nothing else
-		double c = 0; // Modify this according to the formulas you read
+		double c = 0.0; // Modify this according to the formulas you read
 		double earthRadius = 6371.01; //in Km
 
-		double dLat = Math.toRadians((this.latitude - that.latitude));
-	    double dLong = Math.toRadians((this.longitude - that.longitude));
+		double startLat = this.latitude;
+		double startLong = this.longitude;
+		double endLat = that.latitude;
+		double endLong = that.longitude;
 
-	    double startLat = Math.toRadians(this.latitude);
-	    double endLat = Math.toRadians(that.latitude);
+		double dLat = Math.toRadians((endLat - startLat));
+	    double dLong = Math.toRadians((endLong - startLong));
+
+	    startLat = Math.toRadians(startLat);
+	    endLat = Math.toRadians(endLat);
 
 	    double a = haversine(dLat) + Math.cos(startLat) * Math.cos(endLat) * haversine(dLong);
 	    c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
